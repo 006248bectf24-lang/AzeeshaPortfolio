@@ -1,0 +1,118 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2596 >>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 54 760 Tm
+(AZEESHA NAVEED) Tj
+/F1 11 Tf
+1 0 0 1 54 740 Tm
+(Full Stack Web Developer | B.E. Tech Computer Engineering Technology) Tj
+/F1 9.5 Tf
+1 0 0 1 54 724 Tm
+(Rawalpindi, Pakistan | azeeshanaveed299@gmail.com | github.com/006248bectf24-lang) Tj
+/F2 12 Tf
+1 0 0 1 54 694 Tm
+(PROFILE) Tj
+/F1 10 Tf
+1 0 0 1 54 678 Tm
+(Computer Engineering Technology student at International Islamic University Islamabad) Tj
+/F1 10 Tf
+1 0 0 1 54 664 Tm
+(and aspiring Full Stack Web Developer experienced in building responsive React,) Tj
+/F1 10 Tf
+1 0 0 1 54 650 Tm
+(Node.js, Express, and MongoDB applications with REST APIs and secure authentication.) Tj
+/F2 12 Tf
+1 0 0 1 54 620 Tm
+(EDUCATION) Tj
+/F2 10.5 Tf
+1 0 0 1 54 604 Tm
+(B.E. Tech - Computer Engineering Technology \(2024 - 2028\)) Tj
+/F1 10 Tf
+1 0 0 1 54 590 Tm
+(International Islamic University Islamabad \(Currently Enrolled\)) Tj
+/F2 12 Tf
+1 0 0 1 54 560 Tm
+(EXPERIENCE) Tj
+/F2 10.5 Tf
+1 0 0 1 54 544 Tm
+(Full Stack Web Development Intern - IT-Simplera Solutions \(2026 - Ongoing\)) Tj
+/F1 10 Tf
+1 0 0 1 54 529 Tm
+(- Built full-stack web applications using React, Node.js, Express.js, and MongoDB Atlas.) Tj
+/F1 10 Tf
+1 0 0 1 54 515 Tm
+(- Implemented JWT admin authentication, RESTful CRUD APIs, and responsive UI.) Tj
+/F2 12 Tf
+1 0 0 1 54 485 Tm
+(TECHNICAL SKILLS) Tj
+/F1 10 Tf
+1 0 0 1 54 469 Tm
+(Frontend: HTML5, CSS3, JavaScript, React, Bootstrap, Tailwind CSS) Tj
+/F1 10 Tf
+1 0 0 1 54 454 Tm
+(Backend & Database: Node.js, Express.js, REST APIs, JWT Auth, MongoDB, MongoDB Atlas) Tj
+/F1 10 Tf
+1 0 0 1 54 439 Tm
+(Programming & Tools: C++, Python, MATLAB, Git, GitHub, Qt Creator) Tj
+/F2 12 Tf
+1 0 0 1 54 409 Tm
+(SELECTED PROJECTS) Tj
+/F2 10.5 Tf
+1 0 0 1 54 393 Tm
+(1. Smart Travel Planner \(React, Node.js, Express, MongoDB, Gemini AI\)) Tj
+/F1 10 Tf
+1 0 0 1 54 379 Tm
+(   AI-assisted trip planner generating day-wise itineraries and tracking budgets.) Tj
+/F2 10.5 Tf
+1 0 0 1 54 359 Tm
+(2. SmartShop - E-commerce Website \(HTML, CSS, JavaScript, Bootstrap, APIs\)) Tj
+/F1 10 Tf
+1 0 0 1 54 345 Tm
+(   Responsive e-commerce storefront with cart, wishlist, and checkout workflow.) Tj
+/F2 10.5 Tf
+1 0 0 1 54 325 Tm
+(3. AI Study Buddy \(React, Node.js, Express, MongoDB, Gemini\)) Tj
+/F1 10 Tf
+1 0 0 1 54 311 Tm
+(   Study companion generating summaries, flashcards, and practice quizzes.) Tj
+/F2 10.5 Tf
+1 0 0 1 54 291 Tm
+(4. Personal Portfolio Website with Admin CMS \(React, Vite, Express, MongoDB\)) Tj
+/F1 10 Tf
+1 0 0 1 54 277 Tm
+(   Dynamic CMS-powered portfolio with JWT auth, project details, blog, and contact inbox.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002898 00000 n 
+0000002968 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3043
+%%EOF
