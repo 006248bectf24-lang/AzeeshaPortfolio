@@ -13,6 +13,8 @@ import {
   MailOpen,
   Pencil,
   Plus,
+  Reply,
+  Send,
   Trash2
 } from "lucide-react";
 import api from "../services/api";
@@ -71,6 +73,9 @@ export default function AdminDashboardPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [replyingId, setReplyingId] = useState(null);
+  const [replyDraft, setReplyDraft] = useState("");
+  const [sendingReply, setSendingReply] = useState(false);
 
   async function loadOverviewAndMessages() {
     try {
@@ -256,7 +261,36 @@ export default function AdminDashboardPage() {
     if (!window.confirm("Delete this message?")) return;
     await api.delete(`/admin/messages/${id}`);
     setMessages((prev) => prev.filter((m) => m._id !== id));
+    if (replyingId === id) {
+      setReplyingId(null);
+      setReplyDraft("");
+    }
     loadOverviewAndMessages();
+  }
+
+  async function sendMessageReply(e, msg) {
+    e.preventDefault();
+    if (!replyDraft.trim()) {
+      setError("Please write a reply message first.");
+      return;
+    }
+    setSendingReply(true);
+    setError("");
+    setNotice("");
+    try {
+      const res = await api.post(`/admin/messages/${msg._id}/reply`, {
+        replyText: replyDraft.trim()
+      });
+      setMessages((prev) => prev.map((m) => (m._id === msg._id ? res.data.data : m)));
+      setReplyingId(null);
+      setReplyDraft("");
+      setNotice(`Reply email sent to ${msg.email}.`);
+      loadOverviewAndMessages();
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not send reply email");
+    } finally {
+      setSendingReply(false);
+    }
   }
 
   const fields = FIELD_CONFIG[section] || [];
@@ -367,19 +401,87 @@ export default function AdminDashboardPage() {
         ) : section === "messages" ? (
           <section className="manage-panel">
             <h2>Contact inbox</h2>
+            {error && <p className="error-msg">{error}</p>}
+            {notice && <p className="success-msg">{notice}</p>}
             {messages.map((msg) => (
               <article className={`message-row ${msg.read ? "msg-read" : "msg-unread"}`} key={msg._id}>
-                <div>
+                <div className="message-body">
                   <strong>
                     {msg.name} {!msg.read && <span className="pill-new">NEW</span>}
+                    {msg.repliedAt && <span className="pill-replied">REPLIED</span>}
                   </strong>
                   <a href={`mailto:${msg.email}`}>{msg.email}</a>
                   <small>
                     {msg.subject} · {new Date(msg.createdAt).toLocaleDateString()}
                   </small>
                   <p>{msg.message}</p>
+
+                  {msg.replyText && (
+                    <div className="replied-box">
+                      <small>
+                        Your reply ·{" "}
+                        {msg.repliedAt ? new Date(msg.repliedAt).toLocaleString() : "Sent"}
+                      </small>
+                      <p>{msg.replyText}</p>
+                    </div>
+                  )}
+
+                  {replyingId === msg._id && (
+                    <form className="reply-box" onSubmit={(e) => sendMessageReply(e, msg)}>
+                      <small>
+                        Replying to <strong>{msg.email}</strong> (Subject: Re: {msg.subject})
+                      </small>
+                      <textarea
+                        rows={3}
+                        value={replyDraft}
+                        onChange={(e) => setReplyDraft(e.target.value)}
+                        placeholder={`Write your reply to ${msg.name}…`}
+                        required
+                      />
+                      <div className="reply-actions">
+                        <button
+                          type="submit"
+                          className="btn btn-primary small-btn"
+                          disabled={sendingReply}
+                        >
+                          <Send size={14} /> {sendingReply ? "Sending…" : "Send Reply"}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost small-btn"
+                          onClick={() => {
+                            setReplyingId(null);
+                            setReplyDraft("");
+                          }}
+                        >
+                          Cancel
+                        </button>
+                        <a
+                          className="mailto-fallback"
+                          href={`mailto:${msg.email}?subject=${encodeURIComponent(
+                            `Re: ${msg.subject}`
+                          )}&body=${encodeURIComponent(replyDraft)}`}
+                        >
+                          Open in Mail app
+                        </a>
+                      </div>
+                    </form>
+                  )}
                 </div>
                 <div className="row-actions">
+                  <button
+                    type="button"
+                    title="Reply by email"
+                    aria-label="Reply by email"
+                    onClick={() => {
+                      setError("");
+                      setNotice("");
+                      setReplyingId(replyingId === msg._id ? null : msg._id);
+                      setReplyDraft(msg.replyText || "");
+                    }}
+                  >
+                    <Reply size={16} />
+                  </button>
                   <button
                     type="button"
                     title={msg.read ? "Mark as unread" : "Mark as read"}

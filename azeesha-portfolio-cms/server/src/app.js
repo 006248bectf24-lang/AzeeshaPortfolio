@@ -69,6 +69,7 @@ export function createApp() {
         { method: "POST", path: "/api/admin/upload", auth: true, description: "Validate and store project image data URI" },
         { method: "GET", path: "/api/admin/messages", auth: true, description: "List contact inbox messages" },
         { method: "PATCH", path: "/api/admin/messages/:id/read", auth: true, description: "Toggle message read status" },
+        { method: "POST", path: "/api/admin/messages/:id/reply", auth: true, description: "Reply to visitor message via email" },
         { method: "DELETE", path: "/api/admin/messages/:id", auth: true, description: "Delete contact message" }
       ]
     });

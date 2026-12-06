@@ -145,4 +145,5 @@ npm run build
 | `POST` | `/api/admin/upload` | Admin JWT | Validate & accept base64 image data URI |
 | `GET` | `/api/admin/messages` | Admin JWT | List contact inbox messages |
 | `PATCH` | `/api/admin/messages/:id/read` | Admin JWT | Mark message read/unread |
+| `POST` | `/api/admin/messages/:id/reply` | Admin JWT | Reply to visitor message via email |
 | `DELETE` | `/api/admin/messages/:id` | Admin JWT | Delete contact message |

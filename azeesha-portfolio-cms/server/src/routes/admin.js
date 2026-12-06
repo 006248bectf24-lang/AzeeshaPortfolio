@@ -10,6 +10,7 @@ import {
   contentCollections
 } from "../models/index.js";
 import { asyncHandler, requireAuth } from "../middleware/auth.js";
+import { sendEmail } from "../utils/mailer.js";
 
 const router = express.Router();
 
@@ -137,6 +138,52 @@ router.patch(
       return res.status(404).json({ message: "Message not found" });
     }
     return res.json(msg);
+  })
+);
+
+/**
+ * POST /api/admin/messages/:id/reply
+ * Sends an email reply from the admin dashboard to the visitor's email address
+ * and stores the reply record on the message document.
+ */
+router.post(
+  "/messages/:id/reply",
+  asyncHandler(async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: "Invalid message ID" });
+    }
+    const replyText = String(req.body?.replyText || "").trim();
+    if (!replyText) {
+      return res.status(400).json({ message: "Reply message cannot be empty" });
+    }
+
+    const msg = await Message.findOne({ _id: req.params.id });
+    if (!msg) {
+      return res.status(404).json({ message: "Message not found" });
+    }
+
+    try {
+      await sendEmail({
+        to: msg.email,
+        subject: `Re: ${msg.subject}`,
+        text: `Hi ${msg.name},\n\n${replyText}\n\nBest regards,\nAzeesha Naveed`
+      });
+    } catch (mailErr) {
+      const status = mailErr.statusCode || 502;
+      return res.status(status).json({
+        message:
+          mailErr.statusCode === 503
+            ? mailErr.message
+            : `Failed to send email reply: ${mailErr.message}`
+      });
+    }
+
+    const updated = await Message.findByIdAndUpdate(
+      req.params.id,
+      { read: true, replyText, repliedAt: new Date() },
+      { new: true }
+    );
+    return res.json({ message: "Reply sent successfully", data: updated });
   })
 );
 

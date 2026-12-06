@@ -2064,6 +2064,66 @@ button {
   font: 700 9px 'DM Mono', monospace;
 }
 
+.pill-replied {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: #D6AD7226;
+  color: #D6AD72;
+  font: 700 9px 'DM Mono', monospace;
+}
+
+.message-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.replied-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.reply-box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reply-box textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px;
+  font-size: 12px;
+  resize: vertical;
+  outline: none;
+}
+
+.reply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mailto-fallback {
+  font-size: 11px !important;
+  color: var(--accent) !important;
+  text-decoration: underline;
+  margin-top: 0 !important;
+}
+
 .msg-read {
   opacity: 0.78;
 }

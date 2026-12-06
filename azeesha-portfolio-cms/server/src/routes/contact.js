@@ -1,8 +1,8 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
-import nodemailer from "nodemailer";
 import { Message } from "../models/index.js";
 import { asyncHandler } from "../middleware/auth.js";
+import { isSmtpConfigured, sendEmail } from "../utils/mailer.js";
 
 const router = express.Router();
 
@@ -55,24 +55,9 @@ router.post(
     });
 
     // Send email notification when SMTP credentials are configured; do not fail saved message on mail error.
-    if (
-      process.env.SMTP_HOST &&
-      process.env.SMTP_USER &&
-      process.env.SMTP_PASS &&
-      process.env.NOTIFY_EMAIL
-    ) {
+    if (isSmtpConfigured() && process.env.NOTIFY_EMAIL) {
       try {
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT || 587),
-          secure: Number(process.env.SMTP_PORT) === 465,
-          auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS
-          }
-        });
-        await transporter.sendMail({
-          from: process.env.SMTP_USER,
+        await sendEmail({
           to: process.env.NOTIFY_EMAIL,
           replyTo: email.trim(),
           subject: `Portfolio message: ${subject.trim()}`,

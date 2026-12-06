@@ -81,7 +81,9 @@ const messageSchema = new mongoose.Schema(
     email: { type: String, required: true, lowercase: true, trim: true },
     subject: { type: String, required: true, trim: true },
     message: { type: String, required: true, trim: true },
-    read: { type: Boolean, default: false }
+    read: { type: Boolean, default: false },
+    replyText: { type: String, default: "", trim: true },
+    repliedAt: { type: Date, default: null }
   },
   { timestamps: true }
 );

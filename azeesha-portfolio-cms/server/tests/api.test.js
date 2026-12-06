@@ -255,6 +255,27 @@ test("Contact form validates input, stores messages, and admin inbox lists & del
   assert.equal(overview.counts.messages, 1);
   assert.equal(overview.counts.unreadMessages, 1);
 
+  // Reply endpoint validates empty text and unconfigured SMTP cleanly
+  const emptyReplyRes = await fetch(`${baseUrl}/api/admin/messages/${inbox[0]._id}/reply`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ replyText: "   " })
+  });
+  assert.equal(emptyReplyRes.status, 400);
+
+  const unconfiguredReplyRes = await fetch(`${baseUrl}/api/admin/messages/${inbox[0]._id}/reply`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ replyText: "Thanks for reaching out!" })
+  });
+  assert.equal(unconfiguredReplyRes.status, 503);
+
   // Delete message
   const delMsgRes = await fetch(`${baseUrl}/api/admin/messages/${inbox[0]._id}`, {
     method: "DELETE",
