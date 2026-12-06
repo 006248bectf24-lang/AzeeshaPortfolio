@@ -13,9 +13,15 @@ const app = createApp();
 // (Vercel runs this as a serverless function, so we connect on demand).
 let dbReady = null;
 function connectDb() {
+  if (mongoose.connection.readyState === 1) {
+    return Promise.resolve();
+  }
   if (!dbReady) {
+    if (!process.env.MONGODB_URI) {
+      return Promise.reject(new Error("MONGODB_URI environment variable is not configured"));
+    }
     dbReady = mongoose
-      .connect(process.env.MONGODB_URI)
+      .connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 })
       .then(async () => {
         console.log(`Connected to MongoDB (${mongoose.connection.name})`);
         await ensureAdminAndSeed();
@@ -30,6 +36,7 @@ function connectDb() {
 
 // Wrapper app: make sure the database is connected before any route runs.
 const server = express();
+server.set("trust proxy", 1);
 server.use(async (req, res, next) => {
   try {
     await connectDb();

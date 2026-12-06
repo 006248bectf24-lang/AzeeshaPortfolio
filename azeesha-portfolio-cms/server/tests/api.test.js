@@ -112,7 +112,12 @@ test.after(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
 
-test("GET /api/health returns service ok", async () => {
+test("GET / and GET /api/health return service ok", async () => {
+  const rootRes = await fetch(`${baseUrl}/`);
+  assert.equal(rootRes.status, 200);
+  const rootBody = await rootRes.json();
+  assert.equal(rootBody.status, "ok");
+
   const res = await fetch(`${baseUrl}/api/health`);
   assert.equal(res.status, 200);
   const body = await res.json();
@@ -122,7 +127,10 @@ test("GET /api/health returns service ok", async () => {
 test("POST /api/auth/login rejects invalid credentials and accepts valid owner login", async () => {
   const badRes = await fetch(`${baseUrl}/api/auth/login`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "X-Forwarded-For": "203.0.113.10"
+    },
     body: JSON.stringify({ email: process.env.ADMIN_EMAIL, password: "wrong-password" })
   });
   assert.equal(badRes.status, 401);

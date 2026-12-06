@@ -13,15 +13,34 @@ import contactRoutes from "./routes/contact.js";
 export function createApp() {
   const app = express();
 
+  // Trust reverse proxy headers (Vercel / Render) so express-rate-limit identifies client IPs safely.
+  app.set("trust proxy", 1);
+
+  const rawClientUrl = process.env.CLIENT_URL?.trim();
+  const allowedOrigins = rawClientUrl
+    ? rawClientUrl
+        .split(",")
+        .map((u) => u.trim().replace(/\/+$/, ""))
+        .filter(Boolean)
+    : ["http://localhost:5173"];
+
   app.use(helmet());
   app.use(
     cors({
-      origin: process.env.CLIENT_URL
-        ? process.env.CLIENT_URL.split(",").map((u) => u.trim())
-        : "http://localhost:5173"
+      origin: allowedOrigins.includes("*") ? "*" : allowedOrigins
     })
   );
   app.use(express.json({ limit: "3mb" }));
+
+  // Root endpoint so opening the deployed API URL directly shows status instead of 404
+  app.get("/", (req, res) => {
+    res.json({
+      status: "ok",
+      service: "Azeesha Portfolio API",
+      health: "/api/health",
+      docs: "/api/docs"
+    });
+  });
 
   // Health check endpoint
   app.get("/api/health", (req, res) => {
