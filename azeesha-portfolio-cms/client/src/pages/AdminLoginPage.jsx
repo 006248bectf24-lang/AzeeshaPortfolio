@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            placeholder="006248bectf24@student.iiu.edu.pk"
+            placeholder="admin@example.com"
           />
         </label>
 

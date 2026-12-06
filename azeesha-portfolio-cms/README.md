@@ -95,5 +95,8 @@ npm run build
 | `DELETE` | `/api/admin/messages/:id` | Admin JWT | Delete contact message |
 
 ## Deployment
-- **Backend (Render)**: Root directory `server`, build `npm install`, start `npm start`, set all `server/.env` variables and `CLIENT_URL` to your deployed frontend URL.
-- **Frontend (Vercel / Netlify)**: Root directory `client`, build `npm run build`, publish directory `dist`, set `VITE_API_URL` to `https://YOUR-RENDER-BACKEND.onrender.com/api`. SPA rewrites are preconfigured in `client/vercel.json` and `client/public/_redirects`.
+- **Live Frontend (Vercel):** https://azeesha-portfolio-2ix5.vercel.app/
+  - Root directory: `azeesha-portfolio-cms/client`, build `npm run build`, output `dist`, env `VITE_API_URL=https://azeesha-portfolio-571i.vercel.app/api`.
+- **Live Backend (Vercel):** https://azeesha-portfolio-571i.vercel.app/
+  - Root directory: `azeesha-portfolio-cms/server`, env variables configured (`MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CLIENT_URL=https://azeesha-portfolio-2ix5.vercel.app`, and optional `SMTP_*`).
+  - MongoDB Atlas Network Access includes `0.0.0.0/0` for serverless connectivity.

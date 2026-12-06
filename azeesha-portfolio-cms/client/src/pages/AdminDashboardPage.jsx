@@ -125,7 +125,8 @@ export default function AdminDashboardPage() {
       ...item,
       stack: Array.isArray(item.stack) ? item.stack.join(", ") : item.stack || "",
       items: Array.isArray(item.items) ? item.items.join(", ") : item.items || "",
-      tags: Array.isArray(item.tags) ? item.tags.join(", ") : item.tags || ""
+      tags: Array.isArray(item.tags) ? item.tags.join(", ") : item.tags || "",
+      screenshots: Array.isArray(item.screenshots) ? item.screenshots : []
     });
   };
 
@@ -143,6 +144,38 @@ export default function AdminDashboardPage() {
       setError(err.response?.data?.message || err.message || "Image upload failed");
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleScreenshotsUpload(e) {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const existing = Array.isArray(form.screenshots) ? form.screenshots : [];
+    const remainingSlots = Math.max(0, 4 - existing.length);
+    if (remainingSlots === 0) {
+      setError("Maximum 4 screenshots per project.");
+      return;
+    }
+
+    setUploading(true);
+    setError("");
+    try {
+      const uploadedUrls = [];
+      for (const file of files.slice(0, remainingSlots)) {
+        const dataUrl = await compressImageToDataUrl(file);
+        const res = await api.post("/admin/upload", { image: dataUrl, filename: file.name });
+        uploadedUrls.push(res.data.url);
+      }
+      setForm((prev) => ({
+        ...prev,
+        screenshots: [...(Array.isArray(prev.screenshots) ? prev.screenshots : []), ...uploadedUrls]
+      }));
+      setNotice(`${uploadedUrls.length} screenshot(s) attached to project.`);
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || "Screenshot upload failed");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
     }
   }
 
@@ -458,25 +491,64 @@ export default function AdminDashboardPage() {
               ))}
 
               {section === "projects" && (
-                <div className="upload-box">
-                  <label className="upload-btn">
-                    <ImagePlus size={15} />
-                    <span>{uploading ? "Uploading image…" : "Upload project cover image"}</span>
-                    <input type="file" accept="image/*" onChange={handleImageUpload} hidden />
-                  </label>
-                  {form.image && (
-                    <div className="upload-preview">
-                      <img src={form.image} alt="Project preview" />
-                      <button
-                        type="button"
-                        className="clear-img-btn"
-                        onClick={() => setForm({ ...form, image: "" })}
-                      >
-                        Remove image
-                      </button>
-                    </div>
-                  )}
-                </div>
+                <>
+                  <div className="upload-box">
+                    <label className="upload-btn">
+                      <ImagePlus size={15} />
+                      <span>{uploading ? "Uploading image…" : "Upload project cover image"}</span>
+                      <input type="file" accept="image/*" onChange={handleImageUpload} hidden />
+                    </label>
+                    {form.image && (
+                      <div className="upload-preview">
+                        <img src={form.image} alt="Project preview" />
+                        <button
+                          type="button"
+                          className="clear-img-btn"
+                          onClick={() => setForm({ ...form, image: "" })}
+                        >
+                          Remove image
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="upload-box">
+                    <label className="upload-btn">
+                      <ImagePlus size={15} />
+                      <span>
+                        {uploading ? "Uploading…" : "Add project detail screenshots (up to 4)"}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={handleScreenshotsUpload}
+                        hidden
+                      />
+                    </label>
+                    {Array.isArray(form.screenshots) && form.screenshots.length > 0 && (
+                      <div className="screenshots-preview-grid">
+                        {form.screenshots.map((src, idx) => (
+                          <div key={`${src.slice(0, 32)}-${idx}`} className="screenshot-thumb">
+                            <img src={src} alt={`Screenshot ${idx + 1}`} />
+                            <button
+                              type="button"
+                              className="clear-img-btn"
+                              onClick={() =>
+                                setForm((prev) => ({
+                                  ...prev,
+                                  screenshots: prev.screenshots.filter((_, i) => i !== idx)
+                                }))
+                              }
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
               )}
 
               <label className="check-label">

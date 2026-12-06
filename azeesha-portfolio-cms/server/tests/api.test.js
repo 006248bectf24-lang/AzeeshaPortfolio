@@ -262,3 +262,56 @@ test("Contact form validates input, stores messages, and admin inbox lists & del
   });
   assert.equal(delMsgRes.status, 200);
 });
+
+test("API docs, blog slug lookup, image upload validation, and 404 unknown type behave properly", async () => {
+  const docsRes = await fetch(`${baseUrl}/api/docs`);
+  assert.equal(docsRes.status, 200);
+  const docs = await docsRes.json();
+  assert.ok(Array.isArray(docs.endpoints) && docs.endpoints.length >= 15);
+
+  const blogCreateRes = await fetch(`${baseUrl}/api/admin/blogs`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      title: "Portfolio Architecture Notes",
+      excerpt: "REST API and React CMS notes",
+      content: "# Architecture\n\nBuilt with React, Express, and MongoDB.",
+      tags: ["React", "Express"],
+      published: true
+    })
+  });
+  assert.equal(blogCreateRes.status, 201);
+  const createdBlog = await blogCreateRes.json();
+  assert.equal(createdBlog.slug, "portfolio-architecture-notes");
+
+  const blogFetchRes = await fetch(`${baseUrl}/api/content/blogs/portfolio-architecture-notes`);
+  assert.equal(blogFetchRes.status, 200);
+
+  const badUploadRes = await fetch(`${baseUrl}/api/admin/upload`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ image: "not-a-data-uri" })
+  });
+  assert.equal(badUploadRes.status, 400);
+
+  const okUploadRes = await fetch(`${baseUrl}/api/admin/upload`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      image: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    })
+  });
+  assert.equal(okUploadRes.status, 201);
+
+  const unknownTypeRes = await fetch(`${baseUrl}/api/content/unknown`);
+  assert.equal(unknownTypeRes.status, 404);
+});
